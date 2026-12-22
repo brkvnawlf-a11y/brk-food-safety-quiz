@@ -147,6 +147,290 @@ button:hover{background:#f7eff9}
 .download-cardnews{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;border:1px solid #d9cfe0;background:#552078;color:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .download-cardnews:hover{background:#6a3290}
 @media(max-width:520px){.download-cardnews{padding:7px 8px;font-size:12px}}
+
+/* v24: 개인정보 입력 첫 화면을 한 화면에 표시하도록 세로 간격 최적화 */
+.quiz-panel .quiz-scroll:has(.page[data-page="0"].active){
+  overflow-y:hidden;
+  padding:8px 12px 8px;
+  font-size:100%;
+}
+.quiz-panel .page[data-page="0"].active{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.quiz-panel .page[data-page="0"] .intro-box{
+  padding:9px 12px 8px;
+  margin:0 0 2px;
+  border-radius:9px;
+}
+.quiz-panel .page[data-page="0"] .intro-title{
+  font-size:17px;
+  line-height:1.25;
+  margin:0 0 4px;
+}
+.quiz-panel .page[data-page="0"] .intro-copy{
+  font-size:12px;
+  line-height:1.35;
+}
+.quiz-panel .page[data-page="0"] .period{
+  font-size:11px;
+  margin-top:5px;
+  padding:5px 9px;
+}
+.quiz-panel .page[data-page="0"] .required-note{
+  font-size:11px;
+  margin:0 2px 0 0 !important;
+  line-height:1.2;
+}
+.quiz-panel .page[data-page="0"] .form-card{
+  padding:7px 9px;
+  margin:0;
+  border-radius:9px;
+}
+.quiz-panel .page[data-page="0"] .form-card h3{
+  font-size:14px;
+  line-height:1.25;
+  margin:0 0 4px;
+}
+.quiz-panel .page[data-page="0"] .form-card p.privacy-description{
+  font-size:10.5px !important;
+  line-height:1.3;
+  margin:3px 0;
+}
+.quiz-panel .page[data-page="0"] .form-card p.privacy-description[style]{
+  margin-top:4px !important;
+}
+.quiz-panel .page[data-page="0"] .info-box{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  padding:5px 7px;
+  margin:5px 0;
+  font-size:10px;
+}
+.quiz-panel .page[data-page="0"] .info-row{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:2px 3px;
+  line-height:1.25;
+}
+.quiz-panel .page[data-page="0"] .info-row span:first-child,
+.quiz-panel .page[data-page="0"] .info-row strong{
+  font-size:10px;
+}
+.quiz-panel .page[data-page="0"] .form-card .choice{
+  display:inline-flex;
+  vertical-align:middle;
+  width:calc(50% - 4px);
+  min-height:31px;
+  gap:7px;
+  padding:4px 7px;
+  margin:2px 2px 0 0;
+  border-width:1px;
+  border-radius:7px;
+  font-size:12px;
+}
+.quiz-panel .page[data-page="0"] .form-card .choice input{
+  width:16px;
+  height:16px;
+  min-width:16px;
+  min-height:16px;
+}
+.quiz-panel .page[data-page="0"] .compact-field-card{
+  padding:5px 8px;
+  margin:0;
+  border-radius:8px;
+}
+.quiz-panel .page[data-page="0"] .compact-field-card .field{
+  margin:0;
+}
+.quiz-panel .page[data-page="0"] .compact-field-card .field label{
+  font-size:12px;
+  line-height:1.2;
+  margin:0 0 3px;
+}
+.quiz-panel .page[data-page="0"] .compact-field-card .field input{
+  height:31px;
+  padding:5px 9px;
+  font-size:12px;
+  line-height:1.2;
+}
+@media(min-width:600px){
+  .quiz-panel .page[data-page="0"].active{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:
+      "intro intro"
+      "required required"
+      "privacy privacy"
+      "employee department"
+      "person phone";
+    align-content:start;
+    gap:5px 7px;
+  }
+  .quiz-panel .page[data-page="0"] .intro-box{grid-area:intro}
+  .quiz-panel .page[data-page="0"] .required-note{grid-area:required}
+  .quiz-panel .page[data-page="0"] .form-card:not(.compact-field-card){grid-area:privacy}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(3){grid-area:employee}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(4){grid-area:department}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(5){grid-area:person}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(6){grid-area:phone}
+}
+@media(max-height:760px) and (min-width:821px){
+  .quiz-panel .quiz-scroll:has(.page[data-page="0"].active){padding:5px 9px}
+  .quiz-panel .page[data-page="0"].active{gap:3px}
+  .quiz-panel .page[data-page="0"] .intro-box{padding:6px 9px}
+  .quiz-panel .page[data-page="0"] .form-card{padding:5px 7px}
+  .quiz-panel .page[data-page="0"] .form-card p.privacy-description{font-size:9.5px !important;line-height:1.2}
+  .quiz-panel .page[data-page="0"] .info-box{padding:3px 5px;margin:3px 0}
+  .quiz-panel .page[data-page="0"] .compact-field-card .field input{height:27px}
+}
+
+
+/* v26: 간단한 개인정보 수집·이용 동의 선택 복원 */
+.quiz-panel .page[data-page="0"] .intro-box{
+  background:linear-gradient(125deg,#44205f 0%,#71429a 55%,#a36bb7 100%);
+  color:#fff; padding:15px 16px 13px; border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 7px 18px rgba(74,37,99,.22); position:relative; overflow:hidden;
+}
+.quiz-panel .page[data-page="0"] .intro-box:after{
+  content:"✦"; position:absolute; right:18px; top:8px; font-size:34px;
+  color:rgba(255,255,255,.22); pointer-events:none;
+}
+.quiz-panel .page[data-page="0"] .intro-title{
+  color:#fff; font-size:20px; line-height:1.3; font-weight:900;
+  letter-spacing:-.5px; margin:0 30px 6px 0;
+}
+.quiz-panel .page[data-page="0"] .intro-copy{
+  color:#fff; font-size:14px; line-height:1.45; font-weight:500;
+}
+.quiz-panel .page[data-page="0"] .intro-copy b{color:#ffed9e !important;font-size:1.04em}
+.quiz-panel .page[data-page="0"] .period{
+  display:inline-block; margin-top:8px; padding:5px 10px; border-radius:20px;
+  background:rgba(255,255,255,.17); color:#fff; font-size:12px; font-weight:800;
+}
+.quiz-panel .page[data-page="0"] .required-note{font-size:13px;line-height:1.25;margin:0 !important}
+.quiz-panel .page[data-page="0"] .privacy-notice-card{
+  margin:0; padding:9px 12px; border:1px solid #ded2e8; border-left:4px solid #8051a1;
+  border-radius:9px; background:#f8f4fb;
+}
+.quiz-panel .page[data-page="0"] .privacy-notice-card h3{
+  margin:0 0 3px; font-size:14px; line-height:1.25; color:#563274;
+}
+.quiz-panel .page[data-page="0"] .privacy-notice-card p{
+  margin:0; font-size:12px !important; line-height:1.4; color:#51465a;
+}
+.quiz-panel .page[data-page="0"] .compact-field-card{padding:7px 10px;margin:0;border-radius:9px}
+.quiz-panel .page[data-page="0"] .compact-field-card .field label{font-size:14px;line-height:1.25;margin-bottom:4px;font-weight:700}
+.quiz-panel .page[data-page="0"] .compact-field-card .field input{height:38px;padding:7px 10px;font-size:15px;line-height:1.25}
+.quiz-panel .page[data-page="0"] .compact-field-card .field input::placeholder{font-size:13px}
+@media(min-width:600px){
+ .quiz-panel .page[data-page="0"].active{
+   grid-template-areas:"intro intro" "required required" "privacy privacy" "employee department" "person phone";
+   gap:7px 9px;
+ }
+ .quiz-panel .page[data-page="0"] .privacy-notice-card{grid-area:privacy}
+ .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(3){grid-area:employee}
+ .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(4){grid-area:department}
+ .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(5){grid-area:person}
+ .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(6){grid-area:phone}
+}
+@media(max-width:599px){
+ .quiz-panel .quiz-scroll:has(.page[data-page="0"].active){overflow-y:auto}
+ .quiz-panel .page[data-page="0"].active{gap:7px}
+ .quiz-panel .page[data-page="0"] .intro-title{font-size:18px}
+ .quiz-panel .page[data-page="0"] .intro-copy{font-size:13px}
+}
+
+
+/* v27: 개인정보 입력 항목을 세로로 배치하고 첫 화면 높이에 맞춰 공간 활용 */
+@media (min-width:600px){
+  .quiz-panel .quiz-scroll:has(.page[data-page="0"].active){
+    overflow-y:hidden;
+    padding:10px 16px 12px;
+  }
+  .quiz-panel .page[data-page="0"].active{
+    height:100%;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:
+      "intro"
+      "required"
+      "privacy"
+      "employee"
+      "department"
+      "person"
+      "phone";
+    grid-template-rows:auto auto auto repeat(4,minmax(0,1fr));
+    align-content:stretch;
+    gap:6px;
+  }
+  .quiz-panel .page[data-page="0"] .intro-box{grid-area:intro;margin:0;padding:10px 13px}
+  .quiz-panel .page[data-page="0"] .intro-title{font-size:19px;margin-bottom:4px}
+  .quiz-panel .page[data-page="0"] .intro-copy{font-size:13px;line-height:1.35}
+  .quiz-panel .page[data-page="0"] .period{font-size:11px;margin-top:5px;padding:4px 9px}
+  .quiz-panel .page[data-page="0"] .required-note{grid-area:required;text-align:right;font-size:12px;line-height:1.1}
+  .quiz-panel .page[data-page="0"] .privacy-notice-card{grid-area:privacy;padding:7px 10px}
+  .quiz-panel .page[data-page="0"] .privacy-notice-card h3{font-size:13px;margin-bottom:2px}
+  .quiz-panel .page[data-page="0"] .privacy-notice-card p{font-size:11px !important;line-height:1.25}
+  .quiz-panel .page[data-page="0"] .privacy-notice-card .choice{min-height:30px;padding:4px 8px;margin:4px 5px 0 0;width:calc(50% - 5px);font-size:12px}
+  .quiz-panel .page[data-page="0"] .privacy-notice-card .choice input{width:16px;height:16px;min-width:16px;min-height:16px}
+  .quiz-panel .page[data-page="0"] .compact-field-card{grid-area:auto;padding:7px 12px;display:flex;align-items:center}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(3){grid-area:employee}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(4){grid-area:department}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(5){grid-area:person}
+  .quiz-panel .page[data-page="0"] .compact-field-card:nth-of-type(6){grid-area:phone}
+  .quiz-panel .page[data-page="0"] .compact-field-card .field{width:100%;margin:0}
+  .quiz-panel .page[data-page="0"] .compact-field-card .field label{font-size:13px;margin-bottom:4px}
+  .quiz-panel .page[data-page="0"] .compact-field-card .field input{height:calc(100% - 22px);min-height:32px;font-size:14px;padding:6px 10px}
+}
+
+
+
+/* v28: 개인정보 입력 항목의 여백 최소화 및 글자 확대 */
+@media (min-width:600px){
+  .quiz-panel .quiz-scroll:has(.page[data-page="0"].active){
+    overflow-y:hidden !important;
+    padding:6px 12px 6px !important;
+  }
+  .quiz-panel .page[data-page="0"].active{
+    gap:4px !important;
+    grid-template-rows:auto auto auto repeat(4,minmax(0,1fr)) !important;
+  }
+  .quiz-panel .page[data-page="0"] .compact-field-card{
+    padding:2px 8px !important;
+    margin:0 !important;
+    border-radius:7px;
+    min-height:0;
+    display:flex;
+    align-items:center;
+  }
+  .quiz-panel .page[data-page="0"] .compact-field-card .field{
+    width:100%;
+    margin:0 !important;
+  }
+  .quiz-panel .page[data-page="0"] .compact-field-card .field label{
+    font-size:18px !important;
+    line-height:1.15 !important;
+    margin:0 0 3px !important;
+    font-weight:800;
+  }
+  .quiz-panel .page[data-page="0"] .compact-field-card .field input{
+    width:100%;
+    height:48px !important;
+    min-height:48px !important;
+    padding:7px 12px !important;
+    font-size:18px !important;
+    line-height:1.2 !important;
+  }
+  .quiz-panel .page[data-page="0"] .compact-field-card .field input::placeholder{
+    font-size:16px !important;
+  }
+}
+
 </style>
 <style id="participationStatsStyles">
 #participationStatsOverlay{position:fixed;inset:0;background:rgba(18,22,35,.58);z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
@@ -188,31 +472,25 @@ button:hover{background:#f7eff9}
       </div>
 
       <p class="required-note" style="margin-top:22px">* 답변 필수</p>
-      <div class="form-card">
-        <h3><span class="num">* 1.</span> 개인정보 수집 및 이용 동의</h3>
-        <p class="privacy-description">「개인정보 보호법」 제15조 제1항 제4호에 따라 경품 발송에 필요한 개인정보를 수집·이용합니다.<br>내용을 확인하신 후 동의 여부를 선택해주시기 바랍니다.</p>
-        <p class="privacy-description" style="margin-top:14px">※ 당첨자는 개별 문자 발송을 통해 안내 및 상품권이 지급됩니다.<br>※ 귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있으며, 동의를 거부할 경우 경품 추첨 대상에서 제외될 수 있습니다.</p>
-        <div class="info-box">
-          <div class="info-row"><span>수집 및 이용하는 개인정보 항목</span><strong>사번, 부서명, 이름, 연락처</strong></div>
-          <div class="info-row"><span>수집 및 이용 목적</span><strong>이벤트 진행 및 당첨자 안내</strong></div>
-          <div class="info-row"><span>보유 및 이용기간</span><strong class="red">경품 발송 완료 후 즉시 파기</strong></div>
-        </div>
-        <label class="choice"><input type="radio" name="privacy" value="agree"> 동의합니다</label>
-        <label class="choice"><input type="radio" name="privacy" value="disagree"> 동의하지 않습니다</label>
+      <div class="form-card privacy-notice-card">
+        <h3>개인정보 수집 및 이용 동의</h3>
+        <p class="privacy-description">이벤트 운영 및 당첨자 안내·경품 발송을 위해 사번, 부서명, 이름, 연락처를 수집·이용합니다. 보유기간은 경품 발송 완료 후 즉시 파기 시까지입니다.</p>
+        <label class="choice"><input type="radio" name="privacyConsent" value="yes"> 개인정보 수집 및 이용에 동의합니다.</label>
+        <label class="choice"><input type="radio" name="privacyConsent" value="no"> 동의하지 않습니다.</label>
       </div>
 
       <div class="form-card compact-field-card">
-        <div class="field"><label><span class="num">* 2.</span> 사번을 작성해주세요.</label><input id="employeeNo" type="text" placeholder="답변을 입력해주세요." autocomplete="off"></div>
+        <div class="field"><label><span class="num">* 1.</span> 사번을 작성해주세요.</label><input id="employeeNo" type="text" placeholder="답변을 입력해주세요." autocomplete="off"></div>
       </div>
       <div class="form-card compact-field-card">
-        <div class="field"><label><span class="num">* 3.</span> 부서명을 작성해주세요.</label><input id="department" type="text" placeholder="답변을 입력해주세요." autocomplete="organization"></div>
+        <div class="field"><label><span class="num">* 2.</span> 부서명을 작성해주세요.</label><input id="department" type="text" placeholder="답변을 입력해주세요." autocomplete="organization"></div>
       </div>
       <div class="form-card compact-field-card">
-        <div class="field"><label><span class="num">* 4.</span> 이름을 작성해주세요.</label><input id="personName" type="text" placeholder="이름을 입력해주세요." autocomplete="name"></div>
+        <div class="field"><label><span class="num">* 3.</span> 이름을 작성해주세요.</label><input id="personName" type="text" placeholder="이름을 입력해주세요." autocomplete="name"></div>
       </div>
       <div class="form-card compact-field-card">
         <div class="field">
-          <label><span class="num">* 5.</span> 연락처를 작성해주세요.</label>
+          <label><span class="num">* 4.</span> 연락처를 작성해주세요.</label>
           
           <input id="phone" type="text" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" placeholder="(-) 없이 숫자만 입력해주세요" autocomplete="tel">
         </div>
@@ -368,9 +646,6 @@ phoneInput.addEventListener('input',()=>{
   if(phoneInput.value!==digits) phoneInput.value=digits;
 });
 function validatePersonalInfo(){
-  const privacy=document.querySelector('input[name="privacy"]:checked');
-  if(!privacy){alert('개인정보 수집 및 이용 동의 여부를 선택해주세요.');return false;}
-  if(privacy.value!=='agree'){alert('개인정보 수집 및 이용에 동의해야 이벤트에 참여할 수 있습니다.');return false;}
   const fields=[
     ['employeeNo','사번을 입력해주세요.'],
     ['department','부서명을 입력해주세요.'],
@@ -383,6 +658,9 @@ function validatePersonalInfo(){
   }
   const phone=document.getElementById('phone');
   if(!/^[0-9]{11}$/.test(phone.value.trim())){alert('연락처는 숫자 11자리를 입력해주세요.');phone.focus();return false;}
+  const consent=document.querySelector('input[name="privacyConsent"]:checked');
+  if(!consent){alert('개인정보 수집 및 이용 동의 여부를 선택해주세요.');return false;}
+  if(consent.value!=='yes'){alert('개인정보 수집 및 이용에 동의해야 이벤트에 참여할 수 있습니다.');return false;}
   return true;
 }
 const DB_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxGYKIOql6z0AllfhAuAQT-6OTpVtnlfj5AaeYDCDQmXZwBK6-K_awYF-HaEAkxUd_rfw/exec';
@@ -411,7 +689,7 @@ async function submitQuiz() {
     department: document.getElementById('department').value.trim(),
     name: document.getElementById('personName').value.trim(),
     phone: document.getElementById('phone').value.trim(),
-    consent: document.querySelector('input[name="privacy"]:checked')?.value === 'agree',
+    consent: document.querySelector('input[name="privacyConsent"]:checked')?.value === 'yes',
     q1: getAnswer('q1'), q2: getAnswer('q2'),
     q3: getAnswer('q3'), q4: getAnswer('q4')
   };
