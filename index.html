@@ -439,7 +439,7 @@ button:hover{background:#f7eff9}
 #participationStatsModal h2{margin:0 34px 7px 0;text-align:center;font-size:23px;line-height:1.35;color:#542078;font-weight:800}
 #participationStatsSubtitle{text-align:center;color:#777080;font-size:13px;margin:0 0 20px}
 #participationStatsClose{position:absolute;right:15px;top:13px;border:0;background:#f3edf7;color:#542078;width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer}
-#participationStatsCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+#participationStatsCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .participation-stat-card{background:#f6eff9;border:1px solid #eadcf1;border-radius:15px;padding:17px 12px;text-align:center}
 .participation-stat-label{font-size:13px;color:#665775;margin-bottom:7px}
 .participation-stat-value{font-size:31px;font-weight:800;color:#542078;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -581,6 +581,11 @@ button:hover{background:#f7eff9}
         <div class="participation-stat-label">누적 참여자 수</div>
         <div class="participation-stat-value" id="totalParticipants">-</div>
         <div class="participation-stat-unit">명</div>
+      </div>
+      <div class="participation-stat-card">
+        <div class="participation-stat-label">누적 조회수</div>
+        <div class="participation-stat-value" id="totalViews">-</div>
+        <div class="participation-stat-unit">회</div>
       </div>
     </div>
     <h3 id="participationChartTitle">일자별 참여자 수 (12/22~12/29)</h3>
@@ -749,6 +754,7 @@ function renderParticipationStats(data){
   if(!data || data.success !== true) throw new Error(data?.message || '통계를 불러오지 못했습니다.');
   document.getElementById('todayParticipants').textContent = Number(data.today || 0).toLocaleString('ko-KR');
   document.getElementById('totalParticipants').textContent = Number(data.total || 0).toLocaleString('ko-KR');
+  document.getElementById('totalViews').textContent = Number(data.views || 0).toLocaleString('ko-KR');
   const counts = Array.isArray(data.daily) ? data.daily.map(item => Number(item.count) || 0) : [0,0,0,0,0,0,0,0];
   const max = Math.max(1, ...counts.map(v=>Number(v)||0));
   const chart = document.getElementById('participationWeekChart');
